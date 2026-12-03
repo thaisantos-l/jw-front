@@ -7,6 +7,7 @@ import {
   type FormEvent,
 } from "react";
 import styles from "./Site.module.scss";
+import { WhatsAppLink } from "./WhatsApp";
 
 const fields = ["name", "email", "phone", "company", "message"] as const;
 const subscribeHydration = () => () => {};
@@ -66,9 +67,11 @@ function validate(values: Record<Field, string>) {
 export function ContactForm({
   endpoint,
   label,
+  phone,
 }: {
   endpoint: string;
   label: string;
+  phone: string;
 }) {
   const ready = useSyncExternalStore(
     subscribeHydration,
@@ -233,6 +236,7 @@ export function ContactForm({
           {pending ? "Enviando…" : label || "Enviar mensagem"}
         </button>
       </fieldset>
+      <WhatsAppLink phone={phone} />
       <p className={styles.formStatus} role="status" aria-live="polite">
         {status}
       </p>

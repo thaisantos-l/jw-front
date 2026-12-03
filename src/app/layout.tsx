@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ContentProvider } from "@/components/ContentProvider";
 import { Header, Footer } from "@/components/Chrome";
+import { FloatingWhatsApp } from "@/components/WhatsApp";
 import { endpoints, getSnapshot, siteUrl } from "@/lib/server";
 import "./globals.scss";
 
@@ -62,6 +63,7 @@ export default async function RootLayout({
           <Header />
           {children}
           <Footer />
+          <FloatingWhatsApp />
         </ContentProvider>
       </body>
     </html>
