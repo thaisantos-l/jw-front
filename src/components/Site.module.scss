@@ -2,10 +2,17 @@
   width: min(1220px, calc(100% - 48px));
   margin-inline: auto;
 }
+.headerSpace {
+  min-height: var(--jw-header-height, 72px);
+}
 .header {
   position: relative;
   z-index: 10;
   background: #fff;
+}
+.headerFixed {
+  position: fixed;
+  inset: 0 0 auto;
 }
 .headerInner {
   min-height: 72px;
@@ -810,18 +817,29 @@
     display: block;
   }
   .nav {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 0s 200ms;
     position: absolute;
     left: 0;
     right: 0;
-    top: 72px;
+    top: 100%;
+    max-height: calc(100dvh - var(--jw-header-height, 72px));
+    overflow-y: auto;
     background: white;
     border-top: 1px solid #eee;
     padding: 12px 24px 20px;
     box-shadow: 0 12px 20px #10305612;
   }
   .navOpen {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
   }
   .nav ul {
     display: block;

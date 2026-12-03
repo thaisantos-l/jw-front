@@ -390,6 +390,7 @@ export function Home({ contactEndpoint }: { contactEndpoint: string }) {
                 <ContactForm
                   endpoint={contactEndpoint}
                   label={home.contact.submitLabel}
+                  phone={contacts.phone}
                 />
               )}
               <div className={styles.contactDetails}>
